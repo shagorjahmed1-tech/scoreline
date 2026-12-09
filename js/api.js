@@ -72,6 +72,22 @@
       if (teams[idx]) { teams[idx].innings.push({ runs: s.r || 0, wkts: s.w || 0, overs: String(s.o || "0") }); assigned[idx] = 1; }
     });
     var started = !!m.matchStarted, ended = !!m.matchEnded;
+    var hasScore = !!(m.score && m.score.length);
+    if (started && !ended) {
+      /* Live-observed quirk (2026-12-09, deployed site): CricAPI can flag a
+         match matchStarted=true before play has begun — its own status text
+         then still says "Match not started" / "Upcoming", or the start time
+         is still ahead with neither a toss nor a score. Such a match is a
+         fixture, not live. It counts as started only once there is play
+         evidence: a score, a toss, a status that describes play, or a
+         start time that has actually arrived. */
+      var stText = String(m.status || "");
+      var notStartedText = /not started|upcoming|yet to begin|starts at/i.test(stText);
+      var tossDone = /opt to (bat|bowl)|won the toss/i.test(stText) || !!m.tossWinner;
+      var startMs = m.dateTimeGMT ? Date.parse(m.dateTimeGMT + "Z") : NaN;
+      var startAhead = !isNaN(startMs) && startMs > Date.now();
+      if (notStartedText || (startAhead && !hasScore && !tossDone)) started = false;
+    }
     return {
       id: m.id, seriesId: m.series_id || "", format: (m.matchType || "").toUpperCase(),
       status: ended ? "finished" : (started ? "live" : "upcoming"),
