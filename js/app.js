@@ -29,7 +29,15 @@
       " · " + d.toLocaleTimeString(lang === "bn" ? "bn-BD" : "en-GB", { hour: "2-digit", minute: "2-digit" });
   }
   function seriesName(id) { var s = DATA.series.filter(function (x) { return x.id === id; })[0]; return s ? s.name : ""; }
-  function mono(team) { return '<span class="mono" style="--tc:' + esc(team.colour || "#33506E") + '">' + esc(team.short.slice(0, 3).toUpperCase()) + "</span>"; }
+  function mono(team) {
+    var chip = '<span class="mono" style="--tc:' + esc(team.colour || "#33506E") + '">' + esc(team.short.slice(0, 3).toUpperCase()) + "</span>";
+    if (!team.img) return chip;
+    /* Team flag/logo from the API's teamInfo.img, sized exactly like the
+       letter chip. If the image is missing or fails to load, the wrapper
+       flips (.noimg) and the letter chip underneath shows instead. */
+    return '<span class="flagwrap"><img class="flag" src="' + esc(team.img) + '" alt="" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')">' +
+      '<span class="mono flagfb" style="--tc:' + esc(team.colour || "#33506E") + '">' + esc(team.short.slice(0, 3).toUpperCase()) + "</span></span>";
+  }
 
   function matchCard(m, hero) {
     var rows = m.teams.map(function (tm) {
@@ -67,7 +75,13 @@
   }
 
   function banner() {
-    if (Api.isLive()) return lastChecked ? '<div class="live-strip">' + esc(t("last_checked")) + ": " + esc(lastChecked) + " · " + esc(t("auto_refresh")) + "</div>" : "";
+    if (Api.isLive()) {
+      var s = lastChecked ? '<div class="live-strip">' + esc(t("last_checked")) + ": " + esc(lastChecked) + " · " + esc(t("auto_refresh")) + "</div>" : "";
+      /* Honest stale state: the API could not be reached (quota/outage)
+         and the scores on screen are the last cached ones. */
+      if (DATA.stale) s += '<div class="stale-strip">⚠ ' + esc(t("stale_note")) + "</div>";
+      return s;
+    }
     return '<div class="sample-banner">⚠ ' + esc(t("sample_notice")) + "</div>";
   }
 
@@ -264,13 +278,17 @@
     var v = e.target.value.trim();
     location.hash = v ? "#/search/" + encodeURIComponent(v) : "#/";
   });
-  $("#refreshBtn").addEventListener("click", function () { load(true); });
+  $("#refreshBtn").addEventListener("click", function () { if (Api.clearCache) Api.clearCache(); load(true); });
   window.addEventListener("hashchange", render);
 
   function load(manual) {
     return Promise.all([Api.getAllMatches(), Api.getSeries()]).then(function (res) {
       DATA.matches = res[0]; DATA.series = res[1];
-      lastChecked = new Date().toLocaleTimeString(lang === "bn" ? "bn-BD" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      /* "Last checked" is when the underlying data was actually fetched
+         from the API — with the quota-shield cache that can be a few
+         minutes ago, and the label says so rather than pretending now. */
+      var dt = (Api.dataTime && Api.dataTime()) || Date.now();
+      lastChecked = new Date(dt).toLocaleTimeString(lang === "bn" ? "bn-BD" : "en-GB", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       var sids = {};
       DATA.matches.forEach(function (m) { sids[m.seriesId] = 1; });
       return Promise.all(Object.keys(sids).map(function (sid) {
@@ -278,7 +296,10 @@
       }));
     }).then(function () {
       if (!DATA.news) return Api.getNews().then(function (n) { DATA.news = n; });
-    }).then(function () { render(); if (manual) bindChrome(); })
+    }).then(function () {
+      DATA.stale = Api.takeStaleFlag ? Api.takeStaleFlag() : false;
+      render(); if (manual) bindChrome();
+    })
       .catch(function (err) { $("#view").innerHTML = '<p class="empty">' + esc(String(err && err.message || err)) + "</p>"; });
   }
 
