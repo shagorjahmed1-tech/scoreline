@@ -50,10 +50,19 @@
   }
 
   function groupBySeries(list) {
+    /* A match's series may be missing from the fetched /series page (the
+       endpoint is paginated — 1,216 rows — so a name lookup can fail).
+       Unresolved matches share ONE neutral group; a raw series id (UUID)
+       must never be rendered as a heading. */
     var order = [], map = {};
-    list.forEach(function (m) { if (!map[m.seriesId]) { map[m.seriesId] = []; order.push(m.seriesId); } map[m.seriesId].push(m); });
-    return order.map(function (sid) {
-      return '<section class="group"><h3>' + esc(seriesName(sid) || sid) + "</h3>" + map[sid].map(function (m) { return matchCard(m, false); }).join("") + "</section>";
+    list.forEach(function (m) {
+      var key = seriesName(m.seriesId) ? m.seriesId : "";
+      if (!map[key]) { map[key] = []; order.push(key); }
+      map[key].push(m);
+    });
+    return order.map(function (key) {
+      var heading = key ? seriesName(key) : t("other_matches");
+      return '<section class="group"><h3>' + esc(heading) + "</h3>" + map[key].map(function (m) { return matchCard(m, false); }).join("") + "</section>";
     }).join("");
   }
 
@@ -92,7 +101,7 @@
   function viewSeriesDetail(sid) {
     var s = DATA.series.filter(function (x) { return x.id === sid; })[0];
     var list = DATA.matches.filter(function (m) { return m.seriesId === sid; });
-    var html = banner() + '<p><a href="#/series">‹ ' + esc(t("series")) + "</a></p><h2 class=\"sec-title\">" + esc(s ? s.name : sid) + "</h2>";
+    var html = banner() + '<p><a href="#/series">‹ ' + esc(t("series")) + "</a></p><h2 class=\"sec-title\">" + esc(s ? s.name : t("other_matches")) + "</h2>";
     html += list.length ? list.map(function (m) { return matchCard(m, false); }).join("") : '<p class="empty">' + esc(t("no_matches")) + "</p>";
     if (DATA.pointsCache[sid] && DATA.pointsCache[sid].length) html += pointsTableHtml(sid);
     return html;
