@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScoreLine — Live Cricket Scores, Fixtures, Results & Points Table</title>
+<meta name="description" content="ScoreLine: live cricket scores, fixtures, results, full scorecards and points tables for internationals, The Ashes, IPL, BPL, PSL and BBL.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1D33'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23E63946'/%3E%3Cpath d='M24 19q6 13 0 26M40 19q-6 13 0 26' stroke='%23fff' stroke-width='3' fill='none' stroke-dasharray='4 3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <svg class="brand-ball" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#F5A623"/><circle cx="32" cy="32" r="17" fill="#E63946"/><path d="M24 19q6 13 0 26M40 19q-6 13 0 26" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="4 3"/></svg>
+    <span>Score<em>Line</em></span>
+  </a>
+  <div class="top-actions">
+    <button id="refreshBtn" class="icon-btn" title="Refresh" aria-label="Refresh">⟳</button>
+    <button id="langBtn" class="lang-btn">বাংলা</button>
+  </div>
+  <div class="search-row">
+    <input id="searchInput" type="search" placeholder="Search teams, matches, series…" autocomplete="off">
+  </div>
+  <nav class="topnav">
+    <a data-nav="" href="#/" data-i18n="live">Live</a>
+    <a data-nav="fixtures" href="#/fixtures" data-i18n="fixtures">Fixtures</a>
+    <a data-nav="results" href="#/results" data-i18n="results">Results</a>
+    <a data-nav="series" href="#/series" data-i18n="series">Series</a>
+    <a data-nav="points" href="#/points" data-i18n="points">Points Table</a>
+    <a data-nav="news" href="#/news" data-i18n="news">News</a>
+    <a data-nav="favourites" href="#/favourites" data-i18n="favourites">Favourites</a>
+  </nav>
+</header>
+
+<main id="view" class="view"><p class="empty">…</p></main>
+
+<footer class="footer">
+  <p><strong>ScoreLine</strong> — live cricket, over by over.</p>
+  <p class="hint">Scores data: CricketData.org (CricAPI) when a key is configured; otherwise clearly-labelled sample data.</p>
+</footer>
+
+<nav class="bottomnav">
+  <a data-nav="" href="#/"><span>●</span><small data-i18n="live">Live</small></a>
+  <a data-nav="fixtures" href="#/fixtures"><span>▦</span><small data-i18n="fixtures">Fixtures</small></a>
+  <a data-nav="results" href="#/results"><span>✓</span><small data-i18n="results">Results</small></a>
+  <a data-nav="points" href="#/points"><span>≣</span><small data-i18n="points">Points</small></a>
+  <a data-nav="favourites" href="#/favourites"><span>★</span><small data-i18n="favourites">Favourites</small></a>
+</nav>
+
+<script src="js/config.js?v=2"></script>
+<script src="js/sample-data.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
+<script src="js/api.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
+</body>
+</html>

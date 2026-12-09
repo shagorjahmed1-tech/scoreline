@@ -1,0 +1,50 @@
+/* ScoreLine — UI language strings. English default, বাংলা toggle.
+   Only UI chrome is translated; team/player names and scores are data. */
+window.SL_I18N = {
+  en: {
+    live: "Live", fixtures: "Fixtures", results: "Results", series: "Series",
+    points: "Points Table", news: "News", favourites: "Favourites",
+    search_ph: "Search teams, matches, series…",
+    live_now: "Live now", today: "Today & recent", latest_results: "Latest results",
+    no_live: "No live matches right now.", no_matches: "No matches found.",
+    sample_notice: "Sample data — add API key for live scores",
+    last_checked: "Last checked", auto_refresh: "Auto-refreshes every 60s",
+    scorecard: "Scorecard", commentary: "Commentary", info: "Info",
+    batting: "Batting", bowling: "Bowling", batter: "Batter", bowler: "Bowler",
+    did_not_bat: "Did not bat", extras: "Extras", total: "Total",
+    fall: "Fall of wickets", toss: "Toss", venue: "Venue", format: "Format",
+    result: "Result", date: "Date", comm_none: "Ball-by-ball commentary is not available for this match from the current data source.",
+    comm_sample: "Sample commentary feed",
+    pts_note: "NRR = Net Run Rate. Top 4 qualify for the playoffs in league formats.",
+    team: "Team", p: "P", w: "W", l: "L", pts: "Pts", nrr: "NRR",
+    fav_add: "Star this match", fav_team: "Star team",
+    your_favourites: "Your favourites", no_favs: "No favourites yet — tap the star on any match or team.",
+    upcoming: "Upcoming", finished: "Finished", starts: "Starts",
+    news_placeholder: "News feed not connected yet",
+    view_table: "Full points table", all_series: "All series",
+    toss_won: "", back: "Back", language: "বাংলা"
+  },
+  bn: {
+    live: "লাইভ", fixtures: "সূচি", results: "ফলাফল", series: "সিরিজ",
+    points: "পয়েন্ট টেবিল", news: "খবর", favourites: "পছন্দের",
+    search_ph: "দল, ম্যাচ, সিরিজ খুঁজুন…",
+    live_now: "এখন লাইভ", today: "আজ ও সাম্প্রতিক", latest_results: "সর্বশেষ ফলাফল",
+    no_live: "এই মুহূর্তে কোনো লাইভ ম্যাচ নেই।", no_matches: "কোনো ম্যাচ পাওয়া যায়নি।",
+    sample_notice: "নমুনা ডেটা — লাইভ স্কোরের জন্য API কী যোগ করুন",
+    last_checked: "সর্বশেষ যাচাই", auto_refresh: "প্রতি ৬০ সেকেন্ডে অটো-রিফ্রেশ হয়",
+    scorecard: "স্কোরকার্ড", commentary: "ধারাভাষ্য", info: "তথ্য",
+    batting: "ব্যাটিং", bowling: "বোলিং", batter: "ব্যাটার", bowler: "বোলার",
+    did_not_bat: "ব্যাট করেনি", extras: "অতিরিক্ত", total: "মোট",
+    fall: "উইকেট পতন", toss: "টস", venue: "মাঠ", format: "ফরম্যাট",
+    result: "ফলাফল", date: "তারিখ", comm_none: "বর্তমান ডেটা উৎস থেকে এই ম্যাচের বল-বাই-বল ধারাভাষ্য পাওয়া যাচ্ছে না।",
+    comm_sample: "নমুনা ধারাভাষ্য ফিড",
+    pts_note: "NRR = নেট রান রেট। লিগ ফরম্যাটে শীর্ষ ৪ দল প্লে-অফে যায়।",
+    team: "দল", p: "খে", w: "জ", l: "হা", pts: "পয়েন্ট", nrr: "NRR",
+    fav_add: "ম্যাচটি পছন্দে রাখুন", fav_team: "দল পছন্দে রাখুন",
+    your_favourites: "আপনার পছন্দের তালিকা", no_favs: "এখনো কোনো পছন্দ নেই — যেকোনো ম্যাচ বা দলে তারা চিহ্ন দিন।",
+    upcoming: "আসন্ন", finished: "সমাপ্ত", starts: "শুরু",
+    news_placeholder: "নিউজ ফিড এখনো যুক্ত হয়নি",
+    view_table: "পুরো পয়েন্ট টেবিল", all_series: "সব সিরিজ",
+    toss_won: "", back: "পেছনে", language: "English"
+  }
+};
